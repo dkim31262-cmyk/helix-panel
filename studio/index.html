@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Moonlight Studio</title><link rel="icon" href="../favicon.svg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>เสียงจันทร์ · Moonlight Studio</title><link rel="icon" href="../favicon.svg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -242,17 +242,43 @@ ul.tips{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;
 .big-rec svg{width:34px;height:34px}
 .big-rec[aria-pressed="true"]{background:var(--rec);color:var(--on-rec)}
 @media (max-width:420px){.knob{grid-template-columns:6.8em minmax(0,1fr) 4.4em}.tbtn{width:44px;height:44px;min-height:44px}.tbtn.play{width:52px;height:52px}.tp-time{font-size:1.12rem}}
+/* notes: voice to text (เสียงเป็นตัวหนังสือ) */
+.nt-stage{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 2px}
+.nt-ring{position:relative;width:148px;height:148px;display:flex;align-items:center;justify-content:center}
+.nt-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);opacity:.45}
+.nt-btn{width:124px;height:124px;border-radius:50%;border:2px solid var(--gold);background:var(--panel-2);color:var(--gold);font:600 .86rem/1.35 var(--body);padding:10px;flex-direction:column;gap:6px}
+.nt-btn .nt-dot{width:10px;height:10px;border-radius:50%;background:var(--rec);opacity:0}
+.nt-btn[aria-pressed="true"]{border-color:var(--rec);color:var(--rec);background:var(--rec-soft)}
+.nt-btn[aria-pressed="true"] .nt-dot{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .nt-ring::before{animation:ntb 4.5s ease-in-out infinite}
+  .nt-ring.on::before{animation-duration:1.6s;border-color:var(--rec)}
+  @keyframes ntb{50%{transform:scale(1.07);opacity:.9}}
+}
+.nt-time{font:500 1rem var(--mono);color:var(--muted);min-height:1.4em;font-variant-numeric:tabular-nums}
+.nt-frame{font:500 1rem/1.5 var(--display);color:var(--gold);text-align:center;min-height:1.5em}
+.nt-live{color:var(--muted);font-size:.9rem;min-height:1.3em}
+#ntText{min-height:9em;font:500 1.02rem/1.85 var(--display)}
+.nt-audio audio{width:100%}
+.nt-item{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:8px}
+.nt-item:last-child{border-bottom:1px solid var(--line)}
+.nt-item summary{display:flex;gap:10px;justify-content:space-between;cursor:pointer;list-style:none}
+.nt-item summary::-webkit-details-marker{display:none}
+.nt-prev{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto;font-family:var(--display)}
+.nt-body{white-space:pre-wrap;word-break:break-word;font:500 .98rem/1.8 var(--display);margin:6px 0}
+.nt-empty{color:var(--muted);font-size:.86rem;text-align:center;padding:12px 0}
 </style>
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">Moonlight Studio · ห้องอัดแสงจันทร์</div>
+    <div class="eyebrow">เสียงจันทร์ · Moonlight Studio</div>
     <h1>มูนไลท์สตูดิโอ</h1>
     <p>อัด ร้อง แต่งเสียง มิกซ์ แล้วส่งออกในหน้าเดียว ใช้เสียงจริง ไม่มีออโต้จูน ของจากห้องพากย์เดิมยังอยู่: เสียงแบบพากย์หนัง และบทพากย์ Mind &amp; Spirit</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="ส่วนของสตูดิโอ">
     <button type="button" role="tab" id="tab-rec" aria-controls="p-rec" aria-selected="true">อัด</button>
+    <button type="button" role="tab" id="tab-note" aria-controls="p-note" aria-selected="false" tabindex="-1" aria-label="จดเสียงเป็นตัวหนังสือ">จดเสียง</button>
     <button type="button" role="tab" id="tab-lyr" aria-controls="p-lyr" aria-selected="false" tabindex="-1">เนื้อเพลง</button>
     <button type="button" role="tab" id="tab-tune" aria-controls="p-tune" aria-selected="false" tabindex="-1">จูน</button>
     <button type="button" role="tab" id="tab-mix" aria-controls="p-mix" aria-selected="false" tabindex="-1" aria-label="มิกซ์และส่งออก">มิกซ์</button>
@@ -350,6 +376,46 @@ ul.tips{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;
           <div class="confirm" id="insDelConfirm" hidden><span class="grow">ลบแทร็กนี้พร้อมทุกเทค?</span><button type="button" id="insDelYes" class="danger">ลบเลย</button><button type="button" id="insDelNo">ไม่ลบ</button></div>
         </div>
       </div>
+    </section>
+  </div>
+
+  <!-- NOTES: voice to text -->
+  <div id="p-note" role="tabpanel" aria-labelledby="tab-note" class="panel" hidden>
+    <section class="card" aria-labelledby="h-note">
+      <div class="row between"><h2 id="h-note">เสียงเป็นตัวหนังสือ</h2><span class="chip" id="ntChip" data-state="off">พร้อม</span></div>
+      <p class="sub">พูดออกมาตรงนี้ ให้มันจดไว้ให้ เสียงจริงอัดเก็บไว้ด้วย พี่ซานไม่ได้ยินเสียงนี้โดยตรง แต่อ่านตัวหนังสือได้ทุกคำ</p>
+      <div class="nt-stage">
+        <div class="nt-ring" id="ntRing"><button type="button" id="ntBtn" class="nt-btn" aria-pressed="false"><span class="nt-dot"></span><span id="ntLabel">แตะเพื่อเริ่มพูด</span></button></div>
+        <div class="nt-time" id="ntTime" aria-live="off"></div>
+      </div>
+      <div class="chips" id="ntChips" role="group" aria-label="หัวข้อชวนพูด">
+        <button type="button" data-p="วันนี้เกิดอะไรขึ้นบ้าง">วันนี้เกิดอะไรขึ้นบ้าง</button>
+        <button type="button" data-p="กำลังตัดสินใจเรื่องอะไรอยู่">กำลังตัดสินใจเรื่องอะไรอยู่</button>
+        <button type="button" data-p="อยากให้พี่ซานรู้อะไร">อยากให้พี่ซานรู้อะไร</button>
+      </div>
+      <p class="nt-frame" id="ntFrame"></p>
+      <label for="ntText" class="sub">ตัวหนังสือที่จดได้ แก้ได้ตามใจ</label>
+      <textarea id="ntText" rows="7" placeholder="ข้อความจะขึ้นตรงนี้ระหว่างพูด หรือพิมพ์เองก็ได้"></textarea>
+      <p class="nt-live" id="ntLive" aria-live="polite"></p>
+      <p class="status" id="ntStatus"></p>
+      <div class="nt-audio" id="ntAudioRow" hidden><audio id="ntAudio" controls preload="metadata"></audio></div>
+      <div class="row">
+        <button type="button" id="ntCopy" class="primary" disabled>คัดลอกข้อความ</button>
+        <button type="button" id="ntSave" disabled>เก็บไว้</button>
+        <button type="button" id="ntClear" disabled>ล้าง</button>
+      </div>
+      <div class="row" id="ntAudioBtns" hidden>
+        <button type="button" id="ntToTrack">ส่งเสียงเข้าแทร็กในห้องอัด</button>
+        <button type="button" id="ntDl">ดาวน์โหลดเสียง</button>
+      </div>
+      <label class="check"><input type="checkbox" id="ntLiveOn" checked> ถอดเป็นตัวหนังสือสดระหว่างพูด</label>
+      <p class="sub" id="ntHow"></p>
+    </section>
+    <section class="card" aria-labelledby="h-notes">
+      <div class="row between"><h2 id="h-notes">เรื่องที่เก็บไว้</h2><span class="meta" id="ntCount"></span></div>
+      <div id="ntList"></div>
+      <div class="row"><button type="button" id="ntExport" disabled>ส่งออกทั้งหมด · .txt</button></div>
+      <p class="sub">เก็บเฉพาะตัวหนังสือในเครื่องนี้ เสียงไม่ได้เก็บข้ามรอบ ถ้าอยากเก็บเสียงจริงให้ดาวน์โหลดหรือส่งเข้าแทร็กก่อนล้าง</p>
     </section>
   </div>
 
@@ -1415,6 +1481,7 @@ async function deliver(base, kind, payload, mime){
     let data, fname;
     if (kind === "wav"){ data = makeZip([{ name: base + ".wav", data: payload }]); fname = base + ".zip"; }
     else if (kind === "zip"){ data = payload; fname = base + ".zip"; }
+    else if (kind === "txt"){ data = payload; fname = base + ".txt"; }
     else { data = payload; fname = base + (/mp4/.test(mime) ? ".mp4" : ".webm"); }
     try { await dl.save({ filename: fname, data }); return { ok: true, name: fname }; }
     catch (e) { return { ok: false, code: (e && e.code) || "unavailable" }; }
@@ -1423,6 +1490,7 @@ async function deliver(base, kind, payload, mime){
     let fname, blob;
     if (kind === "wav"){ fname = base + ".wav"; blob = new Blob([payload], { type: "audio/wav" }); }
     else if (kind === "zip"){ fname = base + ".zip"; blob = payload; }
+    else if (kind === "txt"){ fname = base + ".txt"; blob = payload; }
     else { fname = base + (/mp4/.test(mime) ? ".m4a" : ".webm"); blob = payload; }
     anchorDownload(fname, blob); return { ok: true, name: fname, direct: true };
   }
@@ -1905,8 +1973,8 @@ let wl = null;
 async function wakeLock(onOff){ try { if (onOff && !wl && navigator.wakeLock){ wl = await navigator.wakeLock.request("screen"); wl.addEventListener("release", () => { wl = null; }); } else if (!onOff && wl && !T.recording && $("stage").hidden && !EX.busy){ const w = wl; wl = null; await w.release(); } } catch (e) { wl = null; } }
 
 /* ================= tabs ================= */
-const TABS = ["rec", "lyr", "tune", "mix", "set"];
-const HASH = { record: "rec", lyrics: "lyr", tune: "tune", mix: "mix", settings: "set" };
+const TABS = ["rec", "note", "lyr", "tune", "mix", "set"];
+const HASH = { record: "rec", notes: "note", voice: "note", lyrics: "lyr", tune: "tune", mix: "mix", settings: "set" };
 function showTab(id){
   if (!TABS.includes(id)) id = "rec";
   S.tab = id;
@@ -1917,6 +1985,7 @@ function showTab(id){
   if (id === "lyr") renderPrompter();
   if (id === "mix"){ requestAnimationFrame(() => drawLED($("mMeter"), -90, -90)); }
   if (id === "set") updateLatencyUI();
+  if (id === "note") ntRenderHow();
   kick();
 }
 
@@ -2117,10 +2186,249 @@ function bindUI(){
 }
 function redrawAll(){ layoutTimeline(); drawKeyboard(); drawTrail(performance.now()); drawLED($("inMeter"), mic.an ? MET.inHold : -90, -90); drawLED($("tpMeter"), -90, -90); }
 
+/* ================= notes: voice to text (เสียงเป็นตัวหนังสือ) =================
+   One button, two jobs. On a full web page it records the real voice (MediaRecorder on the studio's own mic)
+   and, where the browser has speech recognition, writes the words live. Inside the Claude app the frame has
+   no raw mic, so the words come from the platform's dictation instead, and the audio needs the full page. */
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let DICT = null;
+try { if (window.claude && typeof window.claude.use === "function") window.claude.use("dictation").then(d => { DICT = d || null; ntRenderHow(); }).catch(() => {}); } catch (e) {}
+const NT = { on: false, t0: 0, timer: 0, rec: null, chunks: [], mime: "", blob: null, url: "", sr: null, srOn: false, dict: false, dictUnsub: [], openedMic: false, list: [], delArm: null };
+
+function ntRawMicOk(){
+  const d = mic.diag;
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  if (FRAMED && d && d.policy === false) return false;
+  return true;
+}
+function ntRenderHow(){
+  const el = $("ntHow"); if (!el) return;
+  const raw = ntRawMicOk();
+  let t;
+  if (raw && SRC) t = "หน้านี้อัดเสียงจริงและถอดเป็นตัวหนังสือสดได้ ถ้าใช้ iPhone ต้องเปิด Siri หรือการป้อนตามคำบอกไว้ ตัวหนังสือสดจึงจะขึ้น";
+  else if (raw) t = "หน้านี้อัดเสียงจริงได้ แต่เบราว์เซอร์นี้ไม่ถอดเสียงเป็นตัวหนังสือสด ลองเปิดใน Chrome หรือ Safari แทน";
+  else if (DICT) t = "ในแอป Claude หน้านี้ถอดคำพูดเป็นตัวหนังสือได้ แต่อัดเสียงจริงไม่ได้ ถ้าอยากเก็บเสียงด้วย เปิดหน้าเต็มจากแท็บอัด หัวข้อ “ไมค์ไม่ติด? มีทางอื่น”";
+  else t = "มุมมองนี้ไม่ให้ใช้ไมค์ เปิดหน้าเต็มในเบราว์เซอร์จากแท็บอัด หัวข้อ “ไมค์ไม่ติด? มีทางอื่น” แล้วกลับมาที่แท็บจดเสียง หรือพิมพ์ลงช่องด้านบนก็ได้";
+  el.textContent = t;
+}
+function ntSetState(st){
+  const chip = $("ntChip"), labels = { off: "พร้อม", asking: "รออนุญาต…", on: "กำลังฟัง", rec: "กำลังอัด", blocked: "ไมค์ใช้ไม่ได้" };
+  chip.dataset.state = st === "on" ? "rec" : st; chip.textContent = labels[st] || st;
+  const live = st === "on" || st === "rec";
+  $("ntBtn").setAttribute("aria-pressed", String(live));
+  $("ntRing").classList.toggle("on", live);
+  $("ntLabel").textContent = live ? "กำลังฟัง · แตะเพื่อหยุด" : st === "asking" ? "กำลังขอสิทธิ์ไมค์…" : (ntText().trim() || NT.blob) ? "แตะเพื่อพูดต่อ" : "แตะเพื่อเริ่มพูด";
+}
+function ntText(){ return $("ntText").value; }
+function ntSync(){
+  const has = !!ntText().trim();
+  $("ntCopy").disabled = !has; $("ntSave").disabled = !has; $("ntClear").disabled = !has && !NT.blob;
+  $("ntAudioBtns").hidden = !NT.blob; $("ntAudioRow").hidden = !NT.blob;
+  LS.set("noteDraft", ntText());
+}
+function ntAppend(t){
+  t = String(t || "").trim(); if (!t) return;
+  const ta = $("ntText"), cur = ta.value;
+  ta.value = cur + (cur && !/\s$/.test(cur) ? " " : "") + t;
+  ta.scrollTop = ta.scrollHeight; ntSync();
+}
+function ntPartial(t){ $("ntLive").textContent = t ? "… " + t : ""; }
+function ntTick(){ $("ntTime").textContent = fmtClock(Math.floor((Date.now() - NT.t0) / 1000)); }
+function fmtClock(s){ const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); }
+
+/* text engines */
+function ntStartSR(){
+  if (!SRC) return false;
+  let r; try { r = new SRC(); } catch (e) { return false; }
+  r.lang = "th-TH"; r.continuous = true; r.interimResults = true;
+  r.onresult = e => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++){ const x = e.results[i]; if (x.isFinal) ntAppend(x[0].transcript); else interim += x[0].transcript; }
+    ntPartial(interim);
+  };
+  r.onerror = e => {
+    const err = e && e.error;
+    if (err === "not-allowed" || err === "service-not-allowed"){ NT.srOn = false; status("ntStatus", "เครื่องนี้ไม่ให้ถอดเสียงสด ถ้าใช้ iPhone ให้เปิด Siri หรือการป้อนตามคำบอกในการตั้งค่า เสียงจริงยังอัดอยู่ตามปกติ", "warn"); }
+    else if (err === "audio-capture"){ NT.srOn = false; status("ntStatus", "ตัวถอดเสียงสดแย่งไมค์ไม่ได้ เสียงจริงยังอัดอยู่ ถ้าอยากได้ตัวหนังสือ ปิดตัวเลือกอัดเสียงด้วยการแตะหยุดแล้วลองใหม่", "warn"); }
+  };
+  r.onend = () => { if (NT.on && NT.srOn){ try { r.start(); } catch (e) {} } };
+  try { r.start(); } catch (e) { return false; }
+  NT.sr = r; NT.srOn = true; return true;
+}
+function ntStartDict(){
+  // must run inside the click, before anything is awaited
+  if (!DICT) return false;
+  NT.dictUnsub.forEach(u => { try { u(); } catch (e) {} }); NT.dictUnsub = [];
+  NT.dictUnsub.push(DICT.onFinal(({ text }) => ntAppend(text)));
+  NT.dictUnsub.push(DICT.onPartial(({ text }) => ntPartial(text)));
+  NT.dictUnsub.push(DICT.onState(({ state, reason }) => {
+    if (state === "listening" && NT.on) ntSetState(NT.rec ? "rec" : "on");
+    if (state === "idle" && NT.dict){
+      NT.dict = false;
+      const why = { not_granted: "ยังไม่ได้อนุญาตให้ถอดเสียงในหน้านี้ เปิดได้ที่เมนูสิทธิ์ของอาร์ติแฟกต์", unavailable: "บัญชีหรือมุมมองนี้ถอดเสียงไม่ได้ พิมพ์ลงช่องด้านบนแทน หรือเปิดหน้าเต็ม", rate_limited: "มีการถอดเสียงอื่นทำงานอยู่ รอสักครู่แล้วแตะใหม่", upstream_error: "ไมค์หรือระบบถอดเสียงขัดข้อง ลองแตะใหม่", time_limit: "ครบ 60 นาทีแล้ว แตะเพื่อพูดต่อ" }[reason];
+      if (why) status("ntStatus", why, "warn");
+      if (NT.on && !NT.rec) ntStop();
+    }
+  }));
+  NT.dict = true;
+  DICT.start().catch(e => {
+    const code = e && e.code;
+    if (code === "unavailable") status("ntStatus", "บัญชีหรือมุมมองนี้ถอดเสียงไม่ได้ พิมพ์ลงช่องด้านบนแทน หรือเปิดหน้าเต็ม", "warn");
+    else if (code === "dismissed") status("ntStatus", "ปิดหน้าต่างถามสิทธิ์ไปก่อน แตะปุ่มอีกครั้งเพื่อตอบ", "warn");
+    else if (code === "not_granted") status("ntStatus", "ไม่ได้อนุญาตให้ถอดเสียง พิมพ์ลงช่องด้านบนได้เลย", "warn");
+  });
+  return true;
+}
+
+/* audio engine: the studio's own mic, recorded as a file */
+async function ntStartAudio(){
+  if (!ntRawMicOk()) return false;
+  const had = !!mic.stream;
+  const ok = await openMic(); if (!ok || !mic.stream) return false;
+  NT.openedMic = !had;
+  NT.chunks = []; NT.mime = "";
+  const type = pickType();
+  let mr = null;
+  try { mr = type ? new MediaRecorder(mic.stream, { mimeType: type }) : new MediaRecorder(mic.stream); }
+  catch (e) { try { mr = new MediaRecorder(mic.stream); } catch (e2) { mr = null; } }
+  if (!mr) return false;
+  mr.ondataavailable = e => { if (e.data && e.data.size) NT.chunks.push(e.data); };
+  try { mr.start(1000); } catch (e) { return false; }
+  NT.rec = mr; NT.mime = mr.mimeType || type || "audio/webm";
+  return true;
+}
+
+async function ntStart(){
+  if (T.recording){ toast("ห้องอัดกำลังอัดอยู่ หยุดก่อนแล้วค่อยจดเสียง", "warn"); return; }
+  const wantText = $("ntLiveOn").checked, raw = ntRawMicOk();
+  status("ntStatus", ""); NT.on = true; ntSetState("asking");
+  // synchronous part of the click: text engines that need the gesture
+  let text = false;
+  if (wantText){
+    if ((FRAMED || !raw) && DICT) text = ntStartDict();
+    else if (SRC) text = ntStartSR();
+    else if (DICT) text = ntStartDict();
+  }
+  if (NT.blob){ URL.revokeObjectURL(NT.url); NT.blob = null; NT.url = ""; $("ntAudio").removeAttribute("src"); }
+  const audioOk = raw ? await ntStartAudio() : false;
+  if (!NT.on) return;
+  if (!audioOk && !text){
+    NT.on = false; ntSetState("blocked");
+    status("ntStatus", raw ? "เปิดไมค์ไม่สำเร็จ ดูวิธีแก้ในแท็บอัด หัวข้อ “ไมค์ไม่ติด? มีทางอื่น”" : "มุมมองนี้ไม่ให้ใช้ไมค์ เปิดหน้าเต็มในเบราว์เซอร์ หรือพิมพ์ลงช่องด้านบนก็ได้", "warn");
+    return;
+  }
+  if (!audioOk && raw) status("ntStatus", "เปิดไมค์อัดเสียงไม่ได้ ตอนนี้จดได้แค่ตัวหนังสือ", "warn");
+  if (audioOk && !text && wantText && !SRC) status("ntStatus", "อัดเสียงจริงอยู่ เบราว์เซอร์นี้ไม่ถอดเป็นตัวหนังสือสด", "");
+  NT.t0 = Date.now(); clearInterval(NT.timer); NT.timer = setInterval(ntTick, 500); ntTick();
+  ntSetState(audioOk ? "rec" : "on");
+}
+async function ntStop(){
+  if (!NT.on) return;
+  NT.on = false; NT.srOn = false; clearInterval(NT.timer);
+  try { NT.sr && NT.sr.stop(); } catch (e) {} NT.sr = null;
+  if (NT.dict && DICT){ try { await DICT.stop(); } catch (e) {} }
+  NT.dict = false; NT.dictUnsub.forEach(u => { try { u(); } catch (e) {} }); NT.dictUnsub = [];
+  const mr = NT.rec; NT.rec = null;
+  if (mr && mr.state !== "inactive"){ await new Promise(res => { mr.onstop = res; try { mr.stop(); } catch (e) { res(); } setTimeout(res, 3000); }); }
+  if (NT.chunks.length){
+    NT.blob = new Blob(NT.chunks, { type: NT.mime || "audio/webm" }); NT.chunks = [];
+    NT.url = URL.createObjectURL(NT.blob); $("ntAudio").src = NT.url;
+  }
+  if (NT.openedMic && mic.stream){ closeMic(); } NT.openedMic = false;
+  ntPartial(""); ntSetState("off"); ntSync();
+  if (ntText().trim() || NT.blob) toast(NT.blob ? "หยุดแล้ว ฟังซ้ำ ดาวน์โหลด หรือส่งเข้าแทร็กได้" : "หยุดแล้ว คัดลอกหรือเก็บไว้ได้", "ok");
+}
+
+/* saved notes: text only, this device */
+function ntLoad(){ NT.list = LS.get("notes", []); if (!Array.isArray(NT.list)) NT.list = []; }
+function ntPersist(){ LS.set("notes", NT.list); }
+function ntRenderList(){
+  const box = $("ntList"); box.textContent = "";
+  $("ntCount").textContent = NT.list.length ? NT.list.length + " เรื่อง" : "";
+  $("ntExport").disabled = !NT.list.length;
+  if (!NT.list.length){ const d = document.createElement("div"); d.className = "nt-empty"; d.textContent = "ยังไม่มีเรื่องที่เก็บไว้"; box.appendChild(d); return; }
+  for (const it of NT.list.slice().reverse()){
+    const det = document.createElement("details"); det.className = "nt-item";
+    const sum = document.createElement("summary");
+    const pv = document.createElement("span"); pv.className = "nt-prev"; pv.textContent = it.text.replace(/\s+/g, " ").slice(0, 60);
+    const dt = document.createElement("span"); dt.className = "meta"; dt.textContent = it.date;
+    sum.append(pv, dt);
+    const body = document.createElement("div"); body.className = "nt-body"; body.textContent = it.text;
+    const row = document.createElement("div"); row.className = "row";
+    const cp = document.createElement("button"); cp.type = "button"; cp.textContent = "คัดลอก";
+    cp.addEventListener("click", () => ntCopyText(it.text));
+    const ld = document.createElement("button"); ld.type = "button"; ld.textContent = "ดึงกลับมาแก้";
+    ld.addEventListener("click", () => { $("ntText").value = it.text; ntSync(); $("ntText").focus(); });
+    const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "ลบ";
+    del.addEventListener("click", () => {
+      if (NT.delArm !== it.id){ NT.delArm = it.id; del.textContent = "แตะอีกครั้งเพื่อลบ"; setTimeout(() => { if (NT.delArm === it.id){ NT.delArm = null; del.textContent = "ลบ"; } }, 3000); return; }
+      NT.delArm = null; NT.list = NT.list.filter(x => x.id !== it.id); ntPersist(); ntRenderList(); toast("ลบแล้ว");
+    });
+    row.append(cp, ld, del);
+    det.append(sum, body, row); box.appendChild(det);
+  }
+}
+async function ntCopyText(text){
+  try { await navigator.clipboard.writeText(text); toast("คัดลอกแล้ว ไปวางในแชทได้เลย", "ok"); return; } catch (e) {}
+  const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); toast(ok ? "คัดลอกแล้ว" : "คัดลอกเองได้: กดค้างที่ข้อความแล้วเลือกทั้งหมด", ok ? "ok" : "warn");
+}
+function ntDate(){ const d = new Date(); try { return d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" }) + " · " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return d.toISOString().slice(0, 16).replace("T", " "); } }
+
+function bindNotes(){
+  ntLoad(); ntRenderList();
+  $("ntText").value = LS.get("noteDraft", "") || "";
+  ntSync(); ntSetState("off"); ntRenderHow();
+  on($("ntBtn"), "click", () => { if (NT.on) return ntStop(); return ntStart(); });
+  $("ntText").addEventListener("input", () => { ntSync(); if (!NT.on) ntSetState("off"); });
+  for (const b of $("ntChips").querySelectorAll("button")) on(b, "click", () => { $("ntFrame").textContent = b.dataset.p; });
+  on($("ntCopy"), "click", () => ntCopyText(ntText().trim()));
+  on($("ntSave"), "click", () => {
+    const text = ntText().trim(); if (!text) return;
+    NT.list.push({ id: uid("n"), date: ntDate(), frame: $("ntFrame").textContent || "", text });
+    if (NT.list.length > 500) NT.list = NT.list.slice(-500);
+    ntPersist(); ntRenderList();
+    $("ntText").value = ""; ntPartial(""); ntSync(); ntSetState(NT.on ? (NT.rec ? "rec" : "on") : "off");
+    toast(NT.blob ? "เก็บตัวหนังสือแล้ว เสียงยังอยู่จนกว่าจะล้าง ดาวน์โหลดไว้ถ้าอยากเก็บ" : "เก็บข้อความไว้แล้ว", "ok");
+  });
+  on($("ntClear"), "click", async () => {
+    if (NT.on) await ntStop();
+    $("ntText").value = ""; ntPartial(""); $("ntTime").textContent = ""; status("ntStatus", "");
+    if (NT.url) URL.revokeObjectURL(NT.url); NT.blob = null; NT.url = ""; $("ntAudio").removeAttribute("src");
+    ntSync(); ntSetState("off");
+  });
+  on($("ntDl"), "click", async () => {
+    if (!NT.blob) return;
+    const r = await deliver("เสียงจันทร์-จดเสียง-" + stamp(), "rec", NT.blob, NT.mime);
+    const [msg, kind] = deliverMsg(r); toast(msg, kind);
+  });
+  on($("ntToTrack"), "click", async () => {
+    if (!NT.blob) return;
+    if (S.tracks.length >= 12){ toast("ครบ 12 แทร็กแล้ว ลบแทร็กที่ไม่ใช้ก่อน", "warn"); return; }
+    audio();
+    const name = "จดเสียง " + new Date().toTimeString().slice(0, 5);
+    const ext = /mp4/.test(NT.mime) ? ".m4a" : ".webm";
+    let file; try { file = new File([NT.blob], name + ext, { type: NT.mime }); } catch (e) { file = NT.blob; file.name = name + ext; }
+    const t = makeTrack("voice", name, { fx: { preset: "ธรรมชาติ" } });
+    await importInto(t, file, name);
+    if (S.tracks.includes(t)) showTab("rec");
+  });
+  on($("ntExport"), "click", async () => {
+    if (!NT.list.length) return;
+    const text = NT.list.map(x => "[" + x.date + "]" + (x.frame ? " " + x.frame : "") + "\n" + x.text).join("\n\n————\n\n") + "\n";
+    const r = await deliver("เสียงจันทร์-เรื่องที่เก็บไว้-" + stamp(), "txt", new Blob([text], { type: "text/plain;charset=utf-8" }), "text/plain");
+    const [msg, kind] = deliverMsg(r); toast(msg, kind);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && NT.on && NT.dict && !NT.rec) ntStop(); });
+}
+
 /* ================= boot ================= */
 async function boot(){
   readColors();
   bindUI();
+  bindNotes();
   updateTransportUI();
   await restore();
   if (!S.tracks.length && !S.examplesDismissed) await addExamples();

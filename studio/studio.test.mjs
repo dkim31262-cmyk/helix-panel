@@ -10,7 +10,8 @@ const assert = (cond, msg) => { if (!cond) { failed += 1; console.error("FAIL st
 
 const html = read("studio/index.html");
 assert(html.startsWith("<!doctype html>"), "page must start with a doctype");
-assert(html.includes("<title>Moonlight Studio</title>"), "title must stay Moonlight Studio");
+assert(html.includes("<title>เสียงจันทร์ · Moonlight Studio</title>"), "title must stay เสียงจันทร์ · Moonlight Studio");
+assert(html.includes('id="p-note"') && html.includes("MediaRecorder"), "the voice-notes tab (record + text) is gone");
 assert(html.includes("getUserMedia"), "the live mic path is gone");
 assert(html.includes('id="fileImport"'), "the record-with-phone-app fallback is gone");
 assert(!/<script[^>]+src=/i.test(html), "no external scripts: the studio CSP only trusts itself");
