@@ -18,6 +18,27 @@ assert(!/<script[^>]+src=/i.test(html), "no external scripts: the studio CSP onl
 assert(!/https?:\/\/(?!fonts\.googleapis\.com|fonts\.gstatic\.com)[a-z0-9.-]+\//i.test(html.replace(/xmlns="[^"]*"/g, "")), "only Google Fonts may be loaded from outside");
 assert(statSync(new URL("studio/index.html", root)).size < 2_000_000, "page grew past 2 MB");
 
+// Every inline script must at least parse: a duplicate name (two `const ROOMS`) once left the whole page dead.
+for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  try { new Function(m[1]); } catch (e) { assert(false, "inline script does not parse: " + e.message); }
+}
+
+// The เสียงจันทร์ entrance: cover with the treble-clef key, two doors, one page.
+assert(html.includes('id="gate"') && html.includes('id="gKey"'), "the cover and its treble-clef key are gone");
+assert(html.includes('data-room="journal"') && html.includes('data-room="studio"'), "both doors must stay: Voice Journal and Moonlight Studio");
+const art = [...new Set([...html.matchAll(/\/studio\/art\/([a-z0-9-]+\.webp)/g)].map((m) => m[1]))];
+assert(art.length >= 3, "the cover and door paintings are not referenced");
+for (const f of art) {
+  let size = 0; try { size = statSync(new URL("studio/art/" + f, root)).size; } catch {}
+  assert(size > 0, "missing painting studio/art/" + f);
+  assert(size < 400_000, "painting " + f + " is over 400 KB; phones load it on 5G");
+}
+assert(!/\.src\s*=\s*["']art\//.test(html) && !/url\(art\//.test(html), "paintings must use /studio/art/ paths so /studio without a slash still finds them");
+
+// The mic fix of 5 Dec 2026: a "playback" audio session blocks the iPhone mic (InvalidStateError).
+assert(!/audioSession\.type\s*=\s*["']playback["']/.test(html) && !/setAudioSession\(\s*["']playback["']\s*\)/.test(html), "never put the iPhone audio session in playback mode: the mic will not reopen");
+assert(/setAudioSession\("play-and-record"\)/.test(html), "the mic must ask for a play-and-record session before capture");
+
 const v = JSON.parse(read("vercel.json"));
 const rule = (src) => v.headers.find((h) => h.source === src);
 const header = (r, key) => r && (r.headers.find((h) => h.key === key) || {}).value;

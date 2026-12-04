@@ -267,16 +267,162 @@ ul.tips{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;
 .nt-prev{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto;font-family:var(--display)}
 .nt-body{white-space:pre-wrap;word-break:break-word;font:500 .98rem/1.8 var(--display);margin:6px 0}
 .nt-empty{color:var(--muted);font-size:.86rem;text-align:center;padding:12px 0}
+/* ================= gate: the เสียงจันทร์ entrance =================
+   Cover (Art of Moon painting + treble-clef key) → two doors → a room. Always night, whatever the studio theme.
+   Paintings: generated for Moon with Figma AI on 5 Dec 2026, files in studio/art. Clef outline: Noto Music (SIL OFL 1.1). */
+:root{--night:#05070f;--pearl:#f3efe6;--pearl-2:rgba(236,232,222,.82);--moon-gold:#e2c27d;--hair:rgba(226,194,125,.5)}
+body.gated{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:200;background:var(--night);color:var(--pearl);overflow:hidden;font-family:var(--body);
+  -webkit-tap-highlight-color:transparent;transition:opacity .55s ease}
+.gate.leaving{opacity:0;pointer-events:none}
+.g-scene{position:absolute;inset:0;transition:opacity .8s ease,visibility .8s}
+.gate[data-scene="cover"] .g-doors,.gate[data-scene="doors"] .g-cover{opacity:0;visibility:hidden;pointer-events:none}
+.g-art{position:absolute;inset:0;background:#0a1020 center/cover no-repeat}
+.g-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.03);
+  animation:g-drift 26s ease-in-out infinite alternate;transition:transform 1.2s cubic-bezier(.2,.7,.1,1),filter 1.2s ease}
+@keyframes g-drift{to{transform:scale(1.09) translateY(-1.2%)}}
+.g-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.62) 0%,rgba(5,7,15,.08) 30%,rgba(5,7,15,0) 50%,rgba(5,7,15,.35) 70%,rgba(5,7,15,.8) 100%)}
+.g-stars{position:absolute;inset:0 0 55% 0;pointer-events:none;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 78% 9%,#fff,transparent),radial-gradient(1.4px 1.4px at 63% 27%,#fff,transparent),radial-gradient(1px 1px at 31% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 90% 31%,#fff,transparent),radial-gradient(1px 1px at 46% 12%,#fff,transparent);
+  animation:g-twinkle 5.5s ease-in-out infinite alternate;opacity:.55}
+@keyframes g-twinkle{50%{opacity:.15}100%{opacity:.7}}
+.g-cover-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  padding:calc(env(safe-area-inset-top,0px) + 9vh) 24px calc(env(safe-area-inset-bottom,0px) + 7vh)}
+.g-eyebrow{font:500 .68rem/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:var(--moon-gold);opacity:.9}
+.g-title{margin:14px 0 0;font:700 clamp(2.9rem,14vw,4.6rem)/1.15 var(--display);letter-spacing:.02em;color:var(--pearl);
+  text-shadow:0 0 28px rgba(170,195,255,.35),0 2px 18px rgba(0,0,0,.45)}
+.g-line{width:64px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--moon-gold),transparent)}
+.g-lead{margin:14px 0 0;font:500 clamp(1rem,4.4vw,1.2rem)/1.6 var(--display);letter-spacing:.06em;color:var(--pearl-2);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.g-keywrap{display:flex;flex-direction:column;align-items:center;gap:16px}
+.g-key{position:relative;width:104px;height:104px;border-radius:50%;padding:0;border:1px solid var(--hair);cursor:pointer;
+  background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.14),rgba(12,18,36,.55) 62%,rgba(5,7,15,.7));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 0 0 7px rgba(226,194,125,.07),0 0 46px rgba(170,195,255,.28),inset 0 0 18px rgba(226,194,125,.12);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1.2),box-shadow .5s ease;animation:g-breathe 4.2s ease-in-out infinite}
+.g-key:hover{border-color:var(--moon-gold)}
+.g-key:focus-visible{outline:2px solid var(--moon-gold);outline-offset:6px}
+@keyframes g-breathe{50%{box-shadow:0 0 0 9px rgba(226,194,125,.1),0 0 64px rgba(170,195,255,.42),inset 0 0 22px rgba(226,194,125,.18)}}
+.g-key svg{position:relative;z-index:1;width:auto;height:66px;filter:drop-shadow(0 0 8px rgba(255,236,190,.55))}
+.g-key::before,.g-key::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(226,194,125,.45);animation:g-ripple 3.6s ease-out infinite;pointer-events:none}
+.g-key::after{animation-delay:1.8s}
+@keyframes g-ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+.g-hint{font:500 .86rem/1.4 var(--body);letter-spacing:.08em;color:var(--pearl-2)}
+.g-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 72%,rgba(255,250,236,.95),rgba(220,230,255,.55) 34%,rgba(5,7,15,0) 70%)}
+.gate.unlocking .g-cover .g-art img{transform:scale(1.42) translateY(4%);filter:brightness(1.35)}
+.gate.unlocking .g-key{transform:scale(1.16);animation:none;box-shadow:0 0 0 14px rgba(226,194,125,.16),0 0 120px rgba(255,240,205,.85)}
+.gate.unlocking .g-key::before,.gate.unlocking .g-key::after{animation:g-burst .9s ease-out forwards}
+@keyframes g-burst{0%{transform:scale(1);opacity:.9}100%{transform:scale(9);opacity:0}}
+.gate.unlocking .g-flash{animation:g-flash 1.15s ease forwards}
+@keyframes g-flash{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
+.gate.unlocking .g-cover-in > :not(.g-keywrap){opacity:0;transition:opacity .5s ease}
+
+.g-doors .g-art img{filter:blur(16px) brightness(.42) saturate(1.1);transform:scale(1.15);animation:none}
+.g-doors-in{position:relative;height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,26px);
+  padding:calc(env(safe-area-inset-top,0px) + 22px) 16px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center}
+.g-doors h2{font:700 clamp(1.5rem,6.4vw,2.1rem)/1.25 var(--display);color:var(--pearl);margin:8px 0 0}
+.g-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3.6vw,28px);width:100%;max-width:640px}
+.g-door{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;position:relative;
+  transition:transform .9s cubic-bezier(.6,.02,.3,1),opacity .6s ease;will-change:transform}
+.g-door:focus-visible .g-door-art{outline:2px solid var(--moon-gold);outline-offset:5px}
+.g-door-art{position:relative;width:100%;aspect-ratio:2/3;border-radius:50% 50% 14px 14px/33.4% 33.4% 14px 14px;overflow:hidden;background:#0a1020 center/cover;
+  border:1px solid var(--hair);box-shadow:0 18px 40px -18px rgba(0,0,0,.9),0 0 0 5px rgba(226,194,125,.05);transition:box-shadow .5s ease,transform .5s ease}
+.g-door-art img{width:100%;height:100%;object-fit:cover;display:block}
+.g-door-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,0) 60%,rgba(5,7,15,.45));pointer-events:none}
+.g-door:hover .g-door-art{box-shadow:0 22px 48px -18px rgba(0,0,0,.9),0 0 34px rgba(255,214,150,.28),0 0 0 5px rgba(226,194,125,.1);transform:translateY(-3px)}
+.g-name{font:700 clamp(1.02rem,4.3vw,1.3rem)/1.3 var(--display);color:var(--pearl)}
+.g-sub{font:400 clamp(.74rem,3.1vw,.86rem)/1.5 var(--body);color:var(--pearl-2);max-width:26ch;margin-top:-6px}
+.g-last{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1;font:500 .62rem/1 var(--mono);letter-spacing:.2em;padding:5px 9px;border-radius:99px;
+  background:rgba(5,7,15,.6);color:var(--moon-gold);border:1px solid var(--hair)}
+.gate[data-scene="doors"]:not(.entering) .g-door{animation:g-rise .9s cubic-bezier(.2,.8,.2,1) both}
+.gate[data-scene="doors"]:not(.entering) .g-door:nth-child(2){animation-delay:.12s}
+@keyframes g-rise{from{opacity:0;transform:translateY(36px)}}
+.gate.entering .g-door:not(.chosen),.gate.entering .g-doors h2,.gate.entering .g-doors .g-eyebrow,.gate.entering .g-sub,.gate.entering .g-name{opacity:0;transition:opacity .45s ease}
+.gate.entering .g-door.chosen{z-index:3}
+.gate.entering .g-door.chosen .g-door-art{box-shadow:0 0 120px rgba(255,214,150,.6)}
+.g-glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(255,226,170,.95),rgba(255,214,150,.4) 40%,rgba(5,7,15,0) 75%);transition:opacity .5s ease .45s}
+.gate.entering .g-glow{opacity:1}
+@media (min-aspect-ratio: 3/4){
+  /* wide screens: the painting stays a portrait in the middle, its own blur fills the sides */
+  .g-cover .g-art img{left:0;right:0;margin:0 auto;width:min(100%,calc(100vh * .5625));
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+  .g-cover .g-art{background-size:cover;box-shadow:inset 0 0 0 100vmax rgba(5,7,15,.38)}
+  .g-stars{inset:0 25% 55% 25%}
+}
+@media (prefers-reduced-motion: reduce){
+  .g-art img,.g-stars,.g-key,.g-key::before,.g-key::after{animation:none!important}
+  .gate.unlocking .g-cover .g-art img{transform:none}
+  .gate[data-scene="doors"] .g-door{animation:none!important}
+}
+
+/* rooms: the header carries its door's painting */
+header.top{position:relative;overflow:hidden;border-radius:16px;padding:20px 18px 18px;min-height:148px;background:#0b1222;color:var(--pearl);
+  display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow)}
+.top-art{position:absolute;inset:0;background:url(/studio/art/door-studio.webp) 50% 46%/cover no-repeat}
+body[data-room="journal"] .top-art{background-image:url(/studio/art/door-journal.webp);background-position:58% 50%}
+.top-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,18,.9) 0%,rgba(6,9,18,.7) 48%,rgba(6,9,18,.25) 100%)}
+.top-text{position:relative;padding-right:92px}
+header.top .eyebrow{color:var(--moon-gold)}
+header.top h1{color:var(--pearl);text-shadow:0 2px 16px rgba(0,0,0,.5)}
+header.top p{color:var(--pearl-2)}
+.to-doors{position:absolute;top:12px;right:12px;z-index:1;min-height:40px;padding:6px 12px;border-radius:99px;font:600 .82rem var(--body);
+  background:rgba(5,7,15,.55);color:var(--pearl);border:1px solid var(--hair);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.to-doors:hover{border-color:var(--moon-gold)}
+.to-doors svg{width:15px;height:15px}
+body[data-room="journal"] .transport{display:none}
+body[data-room="journal"]{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
 </style>
 
-<div class="wrap">
+<div class="gate" id="gate" data-scene="cover" role="dialog" aria-modal="true" aria-label="เสียงจันทร์ · ทางเข้า">
+  <section class="g-scene g-cover" aria-labelledby="gTitle">
+    <div class="g-art" style="background-image:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoSACAAPuVgpk2pJaOiMAwBIByJYwC7ACHfiv++pFHMkTMBcVQAAP7wv25psTkt7pvv+wjHOOE4Zfe2Q9AlnafEatSq1JZ6OpKZGXF6ErvzBkC4JX/8X5vpAAA=)"><img src="/studio/art/cover.webp" alt="" decoding="async" fetchpriority="high"></div>
+    <div class="g-veil"></div><div class="g-stars"></div>
+    <div class="g-cover-in">
+      <div>
+        <div class="g-eyebrow">Moonlight Kingdom</div>
+        <h1 class="g-title" id="gTitle">เสียงจันทร์</h1>
+        <div class="g-line"></div>
+        <p class="g-lead">รังสรรค์บทเพลงแห่งชีวิต</p>
+      </div>
+      <div class="g-keywrap">
+        <button type="button" class="g-key" id="gKey" aria-label="แตะกุญแจซอลเพื่อเข้าเสียงจันทร์"><svg viewBox="0 0 611 1732" aria-hidden="true"><defs><linearGradient id="gClef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".55" stop-color="#f3e3bd"/><stop offset="1" stop-color="#d9b46a"/></linearGradient></defs><path fill="url(#gClef)" d="M264 533Q250 480 241 428Q232 376 232 322Q232 275 238.5 233.5Q245 192 257 157Q270 117 291 81.5Q312 46 335.5 23Q359 0 377 0Q401 0 443 85Q464 128 474 178Q484 228 484 285Q484 356 465 426.5Q446 497 409.5 559Q373 621 322 668L357 836Q372 834 382 833Q392 832 397 832Q458 832 506 866.5Q554 901 582.5 957Q611 1013 611 1080Q611 1157 571.5 1218.5Q532 1280 453 1309Q458 1326 482 1451Q488 1481 491 1498.5Q494 1516 495 1529Q496 1542 496 1559Q496 1609 471.5 1648.5Q447 1688 405.5 1710Q364 1732 313 1732Q261 1732 221 1712.5Q181 1693 158 1658.5Q135 1624 135 1579Q135 1531 161.5 1499Q188 1467 237 1467Q279 1467 305.5 1497.5Q332 1528 332 1570Q332 1606 307 1633Q282 1660 242 1660H232Q258 1699 314 1699Q383 1699 422 1654Q461 1609 461 1539Q461 1522 457 1493.5Q453 1465 443 1425Q433 1385 427.5 1359Q422 1333 420 1322Q386 1332 340 1332Q254 1332 172 1282Q92 1232 46 1150Q0 1068 0 973Q0 883 41 804Q82 725 142.5 659Q203 593 264 533ZM291 508Q314 496 340 463.5Q366 431 390 389Q414 347 429 304.5Q444 262 444 228Q444 192 433 171Q422 150 395 150Q371 150 348.5 172Q326 194 308.5 230.5Q291 267 281 312Q271 357 271 404Q271 436 277.5 462Q284 488 291 508ZM348 955Q321 961 297 980.5Q273 1000 258.5 1027.5Q244 1055 244 1086Q244 1111 257 1137.5Q270 1164 289 1180Q302 1192 315 1198Q330 1205 330 1211Q330 1214 320 1217Q282 1208 251.5 1183Q221 1158 203.5 1122.5Q186 1087 186 1047Q186 1004 203.5 964Q221 924 252.5 892Q284 860 324 844L295 693Q179 787 124.5 877.5Q70 968 70 1057Q70 1122 104 1178Q138 1234 197 1268.5Q256 1303 330 1303Q350 1303 370.5 1299Q391 1295 414 1289ZM445 1279Q543 1237 543 1107Q543 1064 521 1028.5Q499 993 462 972Q425 951 379 951Z"/></svg></button>
+        <div class="g-hint">แตะกุญแจซอลเพื่อเข้า</div>
+      </div>
+    </div>
+  </section>
+  <section class="g-scene g-doors" aria-labelledby="gDoorsTitle">
+    <div class="g-art" style="background-image:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoSACAAPuVgpk2pJaOiMAwBIByJYwC7ACHfiv++pFHMkTMBcVQAAP7wv25psTkt7pvv+wjHOOE4Zfe2Q9AlnafEatSq1JZ6OpKZGXF6ErvzBkC4JX/8X5vpAAA=)"><img src="/studio/art/cover.webp" alt="" decoding="async"></div>
+    <div class="g-doors-in">
+      <div><div class="g-eyebrow">เสียงจันทร์ · สองประตู</div><h2 id="gDoorsTitle">คืนนี้จะเข้าห้องไหน</h2></div>
+      <div class="g-pair">
+        <button type="button" class="g-door" data-room="journal" data-ox=".62" data-oy=".52">
+          <span class="g-door-art" style="background-image:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASoSABsAPu1wsVIppiSiqAgBMB2JZQAALjYtZg4Z/obBqswcSEtOtUDKSgAA/u6XWDEEZjKRC2Uy4NaA2r/dnt+mHiQaBXZOODGroveVzNYMzugdo+UQG5XqTQOEKVQDDbHyItVUKyNv7+bDtw1DCtW30Bue/GmZwl4AAA==)"><img src="/studio/art/door-journal.webp" alt="ประตูไม้สีครามที่ซ่อมรอยร้าวด้วยทองแบบคินสึงิ แง้มเห็นโต๊ะเขียนบันทึกใต้แสงเทียน" decoding="async"></span>
+          <span class="g-name">Voice Journal</span>
+          <span class="g-sub">ไดอารี่ผ่านเสียง · เล่าแล้วกลายเป็นตัวหนังสือ</span>
+        </button>
+        <button type="button" class="g-door" data-room="studio" data-ox=".64" data-oy=".55">
+          <span class="g-door-art" style="background-image:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoSABsAPu1eq1AppKOisBgIATAdiWUAnTNMQadfjsCakYL8eLWPzOx7/xAAAP7u1vCvb+1d7WSAVfppeq+RhH4gelhNZQqxUhrxZisQnQ48hqRZEXP2Dgu4M3v2bypYmPpcBk7bG5dIQyoNi2g7bkCxszJrk8TPiCD6e5sBjgNAAA==)"><img src="/studio/art/door-studio.webp" alt="ประตูไม้สีครามมีหน้าต่างกลมรูปจันทร์เต็มดวง แง้มเห็นไมโครโฟนในห้องอัดแสงอุ่น" decoding="async"></span>
+          <span class="g-name">Moonlight Studio</span>
+          <span class="g-sub">ห้องพากย์แสงจันทร์ · อัด ร้อง มิกซ์</span>
+        </button>
+      </div>
+    </div>
+    <div class="g-glow"></div>
+  </section>
+  <div class="g-flash"></div>
+</div>
+
+<div class="wrap" id="app">
   <header class="top">
-    <div class="eyebrow">เสียงจันทร์ · Moonlight Studio</div>
-    <h1>มูนไลท์สตูดิโอ</h1>
-    <p>อัด ร้อง แต่งเสียง มิกซ์ แล้วส่งออกในหน้าเดียว ใช้เสียงจริง ไม่มีออโต้จูน ของจากห้องพากย์เดิมยังอยู่: เสียงแบบพากย์หนัง และบทพากย์ Mind &amp; Spirit</p>
+    <div class="top-art" aria-hidden="true"></div>
+    <div class="top-text">
+      <div class="eyebrow" id="hdrEyebrow">เสียงจันทร์ · Moonlight Studio</div>
+      <h1 id="hdrTitle">มูนไลท์สตูดิโอ</h1>
+      <p id="hdrLead">อัด ร้อง แต่งเสียง มิกซ์ แล้วส่งออกในหน้าเดียว ใช้เสียงจริง ไม่มีออโต้จูน ของจากห้องพากย์เดิมยังอยู่: เสียงแบบพากย์หนัง และบทพากย์ Mind &amp; Spirit</p>
+    </div>
+    <button type="button" class="to-doors" id="toDoors" aria-label="กลับไปหน้าสองประตู"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>ประตู</button>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="ส่วนของสตูดิโอ">
+  <nav class="tabs" id="tabsNav" role="tablist" aria-label="ส่วนของสตูดิโอ">
     <button type="button" role="tab" id="tab-rec" aria-controls="p-rec" aria-selected="true">อัด</button>
     <button type="button" role="tab" id="tab-note" aria-controls="p-note" aria-selected="false" tabindex="-1" aria-label="จดเสียงเป็นตัวหนังสือ">จดเสียง</button>
     <button type="button" role="tab" id="tab-lyr" aria-controls="p-lyr" aria-selected="false" tabindex="-1">เนื้อเพลง</button>
@@ -302,6 +448,7 @@ ul.tips{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;
         <summary id="routesSum">ไมค์ไม่ติด? มีทางอื่น</summary>
         <div class="routes-body">
           <p class="diag" id="diag">กดเปิดไมค์ก่อน แล้วสตูดิโอจะบอกว่าติดตรงไหน</p>
+          <div class="row" id="reloadRow" hidden><button type="button" id="reloadBtn" class="primary">โหลดหน้าใหม่</button><span class="sub">งานที่อัดไว้เก็บอยู่ในเครื่อง ไม่หาย</span></div>
           <ol class="route-list">
             <li id="route1">
               <h3>ทางที่ 1 · เปิดสตูดิโอเป็นหน้าเต็มในเบราว์เซอร์</h3>
@@ -414,6 +561,7 @@ ul.tips{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;
         <button type="button" id="ntDl">ดาวน์โหลดเสียง</button>
       </div>
       <label class="check"><input type="checkbox" id="ntLiveOn" checked> ถอดเป็นตัวหนังสือสดระหว่างพูด</label>
+      <label class="check"><input type="checkbox" id="ntKeepAudio" checked> อัดเสียงจริงเก็บไว้ด้วย</label>
       <p class="sub" id="ntHow"></p>
     </section>
     <section class="card" aria-labelledby="h-notes">
@@ -536,7 +684,7 @@ ul.tips{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:6px;
   </div>
 </div>
 
-<div class="transport" role="region" aria-label="เล่นและอัด">
+<div class="transport" id="transport" role="region" aria-label="เล่นและอัด">
   <div class="tp-inner">
     <div class="tp-clock"><div class="tp-time" id="tpTime">0:00.0</div><div class="tp-sub" id="tpSub">ห้อง 1 · 1/4</div></div>
     <div class="tp-btns">
@@ -875,18 +1023,14 @@ async function stopCapture(){
 }
 
 /* ================= mic ================= */
-const mic = { stream: null, src: null, inGain: null, an: null, mon: null, monNodes: [], err: null, label: "", state: "off", diag: null };
-async function openMic(){
-  audio();
-  if (mic.stream) return true;
-  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    mic.err = { name: !window.isSecureContext ? "InsecureContext" : "NoMediaDevices" };
-    await refreshDiag(); setMicState("blocked"); return false;
-  }
-  setMicState("asking");
-  const raw = S.micMode === "sing";
-  const want = { echoCancellation: !raw, noiseSuppression: !raw, autoGainControl: !raw, channelCount: { ideal: 1 } };
-  if (S.micDevice) want.deviceId = { exact: S.micDevice };
+const mic = { stream: null, src: null, inGain: null, an: null, mon: null, monNodes: [], err: null, stage: "", label: "", state: "off", diag: null, opening: null };
+/* iPhone (Safari 16.4+) has navigator.audioSession. The studio used to set it to "playback" every time the mic
+   closed (also after a voice note), and on Moon's iPhone the next open failed with InvalidStateError until the
+   page was reloaded (4 Dec 2026). A "playback" session is not a capture session. Now: "play-and-record" before
+   every capture, "auto" after it, never "playback", and one reset-and-retry when the phone still says no. */
+function setAudioSession(type){ try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch (e) {} }
+const SOFT_MIC_ERRORS = ["InvalidStateError", "NotReadableError", "AbortError", "TrackStartError"];
+async function grabMic(want){
   let stream = null, err = null;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: want }); }
   catch (e) {
@@ -895,22 +1039,56 @@ async function openMic(){
       try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); err = null; S.micDevice = ""; } catch (e2) { err = e2; }
     }
   }
-  if (!stream){ mic.err = err || { name: "Error" }; await refreshDiag(); setMicState("blocked"); return false; }
-  try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (e) {}
+  if (!stream && err && SOFT_MIC_ERRORS.includes(err.name)){
+    // The phone's audio system is stuck in an old state. Reset the session, give it a moment, try plain audio once.
+    setAudioSession("auto"); await sleep(250); setAudioSession("play-and-record");
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); err = null; } catch (e3) { err = e3; }
+    if (!stream && err && SOFT_MIC_ERRORS.includes(err.name) && ctx && !T.playing){
+      // Last try: the studio's own audio engine may be holding the device. Rebuild it, then ask again.
+      await rebuildCtx();
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); err = null; } catch (e4) { err = e4; }
+    }
+  }
+  return { stream, err };
+}
+function openMic(){
+  // one request at a time: a second tap while the first is waiting joins it instead of asking twice
+  if (mic.opening) return mic.opening;
+  mic.opening = openMicNow().finally(() => { mic.opening = null; });
+  return mic.opening;
+}
+async function openMicNow(){
+  setAudioSession("play-and-record"); // inside the tap, before anything is awaited
+  audio();
+  if (mic.stream) return true;
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    mic.err = { name: !window.isSecureContext ? "InsecureContext" : "NoMediaDevices" }; mic.stage = "api";
+    await refreshDiag(); setMicState("blocked"); return false;
+  }
+  setMicState("asking");
+  const raw = S.micMode === "sing";
+  const want = { echoCancellation: !raw, noiseSuppression: !raw, autoGainControl: !raw, channelCount: { ideal: 1 } };
+  if (S.micDevice) want.deviceId = { exact: S.micDevice };
+  mic.stage = "permission";
+  const { stream, err } = await grabMic(want);
+  if (!stream){ mic.err = err || { name: "Error" }; setAudioSession("auto"); await refreshDiag(); setMicState("blocked"); return false; }
+  mic.stage = "engine";
   const tr = stream.getAudioTracks()[0];
   let settings = {}; try { settings = (tr && tr.getSettings && tr.getSettings()) || {}; } catch (e) {}
   if (settings.sampleRate && ctx && settings.sampleRate !== ctx.sampleRate && !T.playing){ await rebuildCtx(settings.sampleRate); }
   try { mic.src = ctx.createMediaStreamSource(stream); }
   catch (e) {
     await rebuildCtx(settings.sampleRate || 48000);
-    try { mic.src = ctx.createMediaStreamSource(stream); } catch (e2) { stream.getTracks().forEach(x => x.stop()); mic.err = e2; await refreshDiag(); setMicState("blocked"); return false; }
+    try { mic.src = ctx.createMediaStreamSource(stream); } catch (e2) { stream.getTracks().forEach(x => x.stop()); mic.err = e2; setAudioSession("auto"); await refreshDiag(); setMicState("blocked"); return false; }
   }
   if (ctx.state !== "running"){ try { await ctx.resume(); } catch (e) {} }
   mic.stream = stream; mic.err = null; mic.label = (tr && tr.label) || "";
   mic.inGain = ctx.createGain(); mic.inGain.gain.value = dbToGain(S.inputDb);
   mic.an = ctx.createAnalyser(); mic.an.fftSize = 2048; mic.an.smoothingTimeConstant = 0;
   mic.src.connect(mic.inGain); mic.inGain.connect(mic.an);
+  mic.stage = "capture";
   await setupCapture(); mic.inGain.connect(CAP.node);
+  mic.stage = "";
   mic.mon = ctx.createGain(); mic.mon.gain.value = S.monitor ? dbToGain(S.monitorDb) : 0;
   const mhp = ctx.createBiquadFilter(); mhp.type = "highpass"; mhp.frequency.value = 90;
   const mc = ctx.createDynamicsCompressor(); mc.threshold.value = -24; mc.ratio.value = 3;
@@ -927,7 +1105,7 @@ function closeMic(why){
   for (const n of [mic.src, mic.inGain, mic.mon, ...mic.monNodes]){ try { n && n.disconnect(); } catch (e) {} }
   mic.stream = null; mic.src = null; mic.inGain = null; mic.an = null; mic.mon = null; mic.monNodes = [];
   MET.inHold = -90; MET.inClip = false; $("inPeak").textContent = "— dB"; drawLED($("inMeter"), -90, -90);
-  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  setAudioSession("auto");
   setMicState(why === "lost" ? "lost" : "off");
 }
 async function rebuildCtx(sr){
@@ -974,6 +1152,9 @@ async function refreshDiag(){
   d.perm = null; try { if (navigator.permissions && navigator.permissions.query) d.perm = (await navigator.permissions.query({ name: "microphone" })).state; } catch (e) {}
   d.inputs = null; try { if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) d.inputs = (await navigator.mediaDevices.enumerateDevices()).filter(x => x.kind === "audioinput").length; } catch (e) {}
   d.err = mic.err ? (mic.err.name || "Error") : null;
+  d.msg = mic.err && mic.err.message ? String(mic.err.message).slice(0, 120) : "";
+  d.stage = mic.stage || "";
+  d.session = null; try { if (navigator.audioSession) d.session = navigator.audioSession.type; } catch (e) {}
   d.cap = CAP.mode;
   mic.diag = d; renderRoutes(); return d;
 }
@@ -986,7 +1167,8 @@ function explain(d){
   if (e === "NotAllowedError" && d.perm === "denied") return "เบราว์เซอร์จำไว้ว่าไม่ให้เว็บนี้ใช้ไมค์ เปิดสิทธิ์ไมค์ในการตั้งค่าเว็บไซต์ของเบราว์เซอร์ แล้วโหลดหน้าใหม่";
   if (e === "NotAllowedError" || e === "SecurityError") return "ยังไม่ได้อนุญาตไมค์ กดเปิดไมค์อีกครั้ง แล้วเลือก “อนุญาต”";
   if (e === "NotFoundError" || d.inputs === 0) return "เครื่องนี้ไม่เจอไมค์ ลองเสียบหูฟังที่มีไมค์ หรือเช็คว่าไมค์ไม่ได้ถูกปิดในการตั้งค่าเครื่อง";
-  if (e === "NotReadableError" || e === "AbortError" || e === "TrackStartError") return "ไมค์ถูกแอปอื่นใช้อยู่ เช่น โทรศัพท์ LINE หรือ Zoom ปิดแอปนั้นแล้วลองใหม่";
+  if (e === "InvalidStateError") return "ระบบเสียงของเครื่องค้างอยู่ในโหมดเล่นอย่างเดียว (InvalidStateError) สตูดิโอรีเซ็ตให้แล้วแต่ยังไม่หลุด ปิดแอปอื่นที่กำลังเล่นเสียงหรือใช้ไมค์อยู่ แล้วแตะ “โหลดหน้าใหม่” ด้านล่าง งานที่อัดไว้ยังอยู่ครบ";
+  if (e === "NotReadableError" || e === "AbortError" || e === "TrackStartError") return "ไมค์ถูกแอปอื่นใช้อยู่ เช่น โทรศัพท์ LINE หรือ Zoom ปิดแอปนั้นแล้วลองใหม่ ถ้ายังไม่ได้ แตะ “โหลดหน้าใหม่” ด้านล่าง";
   if (e) return "เปิดไมค์ไม่สำเร็จ (" + e + ") ลองทางด้านล่าง";
   if (d.framed) return "ถ้ากดเปิดไมค์แล้วขึ้นว่าถูกบล็อก แปลว่ากรอบของแอปปิดไมค์ไว้ ใช้ 2 ทางด้านล่างได้เลย";
   return "กดเปิดไมค์ แล้วเลือก “อนุญาต” เมื่อเบราว์เซอร์ถาม";
@@ -994,6 +1176,7 @@ function explain(d){
 function renderRoutes(){
   const d = mic.diag; if (!d) return;
   $("diag").textContent = explain(d);
+  $("reloadRow").hidden = !(mic.state !== "on" && d.err && SOFT_MIC_ERRORS.includes(d.err));
   const url = pageUrl();
   $("route1").hidden = !(FRAMED && url);
   if (url){ $("fullLink").href = url; $("fullUrl").value = url; }
@@ -1005,7 +1188,9 @@ function renderRoutes(){
     [yes(d.policy), "กรอบอนุญาตไมค์", d.policy == null ? "ไม่ทราบ" : d.policy ? "อนุญาต" : "ไม่อนุญาต"],
     ["·", "สิทธิ์ไมค์ของเว็บนี้", ({ granted: "อนุญาตแล้ว", denied: "ถูกปฏิเสธ", prompt: "ยังไม่เคยถาม" })[d.perm] || "ไม่ทราบ"],
     ["·", "ไมค์ที่เครื่องเห็น", d.inputs == null ? "ไม่ทราบ" : d.inputs + " ตัว"],
-    ["·", "ข้อความผิดพลาดล่าสุด", d.err || "ไม่มี"],
+    ["·", "ข้อความผิดพลาดล่าสุด", d.err ? d.err + (d.msg ? " · " + d.msg : "") : "ไม่มี"],
+    ["·", "ติดที่ขั้นไหน", ({ api: "ระบบไมค์ของเบราว์เซอร์", permission: "ขอไมค์จากเครื่อง", engine: "ต่อไมค์เข้าเครื่องเสียงของสตูดิโอ", capture: "ตัวอัด" })[d.stage] || "ไม่มี"],
+    ["·", "โหมดเสียงของเครื่อง", d.session || "ไม่มีให้ตั้ง (ไม่ใช่ iPhone)"],
     ["·", "ระบบอัด", CAP.mode === "worklet" ? "AudioWorklet (แม่นยำ)" : CAP.mode === "script" ? "ScriptProcessor (สำรอง)" : "ยังไม่เริ่ม"]
   ];
   const ul = $("checkList"); ul.textContent = "";
@@ -1979,9 +2164,10 @@ async function wakeLock(onOff){ try { if (onOff && !wl && navigator.wakeLock){ w
 
 /* ================= tabs ================= */
 const TABS = ["rec", "note", "lyr", "tune", "mix", "set"];
-const HASH = { record: "rec", notes: "note", voice: "note", lyrics: "lyr", tune: "tune", mix: "mix", settings: "set" };
+const HASH = { record: "rec", notes: "note", voice: "note", journal: "note", diary: "note", studio: "rec", lyrics: "lyr", tune: "tune", mix: "mix", settings: "set" };
 function showTab(id){
   if (!TABS.includes(id)) id = "rec";
+  if (G.room && !DOORS[G.room].tabs.includes(id)){ enterRoom(roomOfTab(id), id); return; }
   S.tab = id;
   for (const k of TABS){ const b = $("tab-" + k), on = k === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; $("p-" + k).hidden = !on; }
   LS.set("tab", id);
@@ -1992,6 +2178,98 @@ function showTab(id){
   if (id === "set") updateLatencyUI();
   if (id === "note") ntRenderHow();
   kick();
+}
+
+/* ================= gate and rooms: เสียงจันทร์ =================
+   One page, two rooms. The cover's treble-clef key opens two doors: Voice Journal (the notes tab alone, no
+   transport) and Moonlight Studio (record, lyrics, tune, mix, settings). Both share one mic and one audio engine. */
+const DOORS = {
+  journal: { tabs: ["note"], first: "note", eyebrow: "เสียงจันทร์ · Voice Journal", title: "Voice Journal",
+    lead: "ไดอารี่ผ่านเสียง เล่าความทรงจำ ความคิด หรือร่างงานเขียนด้วยเสียง แล้วให้มันกลายเป็นตัวหนังสือ ทุกอย่างอยู่ในเครื่องนี้ ไม่มีอะไรถูกส่งออกไปไหน" },
+  studio: { tabs: ["rec", "lyr", "tune", "mix", "set"], first: "rec", eyebrow: "เสียงจันทร์ · Moonlight Studio", title: "มูนไลท์สตูดิโอ",
+    lead: "ห้องพากย์แสงจันทร์ อัด ร้อง แต่งเสียง มิกซ์ แล้วส่งออกในหน้าเดียว ใช้เสียงจริง ไม่มีออโต้จูน ของจากห้องพากย์เดิมยังอยู่: เสียงแบบพากย์หนัง และบทพากย์ Mind & Spirit" }
+};
+const G = { room: null, busy: false };
+function roomOfTab(id){ return id === "note" ? "journal" : "studio"; }
+function reduceMotion(){ try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
+function enterRoom(room, tab){
+  const R = DOORS[room] || DOORS.studio; room = DOORS[room] ? room : "studio";
+  G.room = room; document.body.dataset.room = room; LS.set("room", room);
+  for (const k of TABS) $("tab-" + k).hidden = !R.tabs.includes(k);
+  $("tabsNav").hidden = R.tabs.length < 2;
+  $("hdrEyebrow").textContent = R.eyebrow; $("hdrTitle").textContent = R.title; $("hdrLead").textContent = R.lead;
+  const t = R.tabs.includes(tab) ? tab : R.tabs.includes(S.tab) ? S.tab : R.first;
+  showTab(t);
+  try { history.replaceState(null, "", "#" + room); } catch (e) {}
+  if (room === "studio") requestAnimationFrame(() => { layoutTimeline(); redrawAll(); });
+}
+function setInert(on){ for (const id of ["app", "transport"]){ const el = $(id); if (el){ el.inert = on; if (on) el.setAttribute("aria-hidden", "true"); else el.removeAttribute("aria-hidden"); } } }
+function gateShow(scene){
+  const g = $("gate"); g.dataset.scene = scene; g.classList.remove("leaving", "unlocking", "entering"); g.hidden = false;
+  document.body.classList.add("gated"); setInert(true);
+  const last = LS.get("room", "");
+  for (const d of g.querySelectorAll(".g-door")){ const b = d.querySelector(".g-last"); if (b) b.remove(); if (d.dataset.room === last){ const s = document.createElement("span"); s.className = "g-last"; s.textContent = "ล่าสุด"; d.querySelector(".g-door-art").appendChild(s); } }
+  requestAnimationFrame(() => { const f = scene === "cover" ? $("gKey") : g.querySelector(".g-door"); try { f && f.focus({ preventScroll: true }); } catch (e) {} });
+}
+async function gateHide(){
+  const g = $("gate"); g.classList.add("leaving"); setInert(false); document.body.classList.remove("gated");
+  await sleep(reduceMotion() ? 60 : 560);
+  g.hidden = true; g.classList.remove("leaving", "entering", "unlocking");
+}
+function chime(notes, level){
+  try {
+    const c = audio(), t0 = c.currentTime + 0.03;
+    const out = c.createGain(); out.gain.value = level || 0.14; out.connect(c.destination);
+    const send = c.createGain(); send.gain.value = 0.35; out.connect(send); if (BUS && BUS.revIn) send.connect(BUS.revIn);
+    notes.forEach((f, i) => {
+      const t = t0 + i * 0.12, last = i === notes.length - 1;
+      for (const [m, a, len] of [[1, 1, 2.2], [2.76, 0.22, 0.7], [5.4, 0.06, 0.35]]){
+        const o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(a * (last ? 0.95 : 0.6), t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.05);
+      }
+    });
+    setTimeout(() => { try { out.disconnect(); send.disconnect(); } catch (e) {} }, 3600);
+  } catch (e) {}
+}
+async function openGate(){
+  if (G.busy) return; G.busy = true;
+  chime([783.99, 987.77, 1174.66, 1567.98]);                 // G B D G: the treble clef's own note
+  try { navigator.vibrate && navigator.vibrate(14); } catch (e) {}
+  const g = $("gate"); g.classList.add("unlocking");
+  await sleep(reduceMotion() ? 120 : 1050);
+  gateShow("doors");
+  G.busy = false;
+}
+async function chooseDoor(btn){
+  if (G.busy) return; G.busy = true;
+  const room = btn.dataset.room, g = $("gate");
+  chime(room === "journal" ? [523.25, 659.25] : [587.33, 880], 0.1);
+  if (!reduceMotion()){
+    const art = btn.querySelector(".g-door-art"), a = art.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    const ox = a.left + a.width * (+btn.dataset.ox || 0.6), oy = a.top + a.height * (+btn.dataset.oy || 0.55);
+    const k = Math.max(innerWidth / a.width, innerHeight / a.height) * 2.6;
+    btn.style.transformOrigin = ((ox - b.left) / b.width * 100).toFixed(2) + "% " + ((oy - b.top) / b.height * 100).toFixed(2) + "%";
+    btn.classList.add("chosen"); g.classList.add("entering");
+    void btn.offsetWidth;
+    btn.style.transform = "translate(" + (innerWidth / 2 - ox).toFixed(1) + "px," + (innerHeight / 2 - oy).toFixed(1) + "px) scale(" + k.toFixed(2) + ")";
+    await sleep(950);
+  }
+  enterRoom(room, null);
+  window.scrollTo(0, 0);
+  await gateHide();
+  btn.style.transform = ""; btn.style.transformOrigin = ""; btn.classList.remove("chosen");
+  G.busy = false;
+}
+function bindGate(){
+  on($("gKey"), "click", () => openGate());
+  for (const d of document.querySelectorAll(".g-door")) on(d, "click", () => chooseDoor(d));
+  on($("toDoors"), "click", () => {
+    if (T.recording || NT.on){ toast("กำลังอัดอยู่ หยุดก่อนแล้วค่อยออกจากห้อง", "warn"); return; }
+    gateShow("doors");
+  });
+  $("gate").addEventListener("keydown", e => { if (e.key === "Escape" && G.room && $("gate").dataset.scene === "doors" && !G.busy) gateHide(); });
+  gateShow("cover");
 }
 
 /* ================= import ================= */
@@ -2035,10 +2313,15 @@ function bindUI(){
   for (const k of TABS) on($("tab-" + k), "click", () => showTab(k));
   $("tab-rec").parentElement.addEventListener("keydown", e => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    const i = TABS.indexOf(S.tab), n = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+    const list = G.room ? DOORS[G.room].tabs : TABS;
+    const i = Math.max(0, list.indexOf(S.tab)), n = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
     showTab(n); $("tab-" + n).focus(); e.preventDefault();
   });
-  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (HASH[h]) showTab(HASH[h]); });
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.slice(1); if (!HASH[h]) return;
+    const t = HASH[h]; enterRoom(roomOfTab(t), t);
+    if (!$("gate").hidden && !G.busy) gateHide();
+  });
 
   on($("tpPlay"), "click", () => togglePlay());
   on($("tpRec"), "click", () => toggleRec());
@@ -2054,6 +2337,7 @@ function bindUI(){
   on($("stageOpen2"), "click", () => openStage());
 
   on($("micBtn"), "click", async () => { if (mic.stream) closeMic(); else await openMic(); });
+  on($("reloadBtn"), "click", async () => { clearTimeout(metaTimer); try { await writeMeta(); } catch (e) {} location.reload(); });
   on($("tnMic"), "click", async () => { if (mic.stream) closeMic(); else await openMic(); });
   on($("modeSing"), "click", async () => { if (S.micMode === "sing") return; S.micMode = "sing"; syncModeUI(); saveMeta(); if (mic.stream){ closeMic(); await openMic(); } });
   on($("modeTalk"), "click", async () => { if (S.micMode === "talk") return; S.micMode = "talk"; syncModeUI(); saveMeta(); if (mic.stream){ closeMic(); await openMic(); } });
@@ -2210,10 +2494,12 @@ function ntRenderHow(){
   const el = $("ntHow"); if (!el) return;
   const raw = ntRawMicOk();
   let t;
-  if (raw && SRC) t = "หน้านี้อัดเสียงจริงและถอดเป็นตัวหนังสือสดได้ ถอดได้ทีละภาษา: พูดไทยปนคำอังกฤษสั้น ๆ ใช้โหมดไทยได้ ถ้าจะพูดอังกฤษยาว ๆ แตะ English ระหว่างอัดได้เลย ถ้าใช้ iPhone ต้องเปิด Siri หรือการป้อนตามคำบอกไว้ และเปิดหน้าจอค้างไว้ตอนอัดยาว ถ้าล็อกจอ iPhone จะตัดไมค์";
+  const keep = !$("ntKeepAudio") || $("ntKeepAudio").checked;
+  const iphone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (raw && SRC) t = "หน้านี้" + (keep ? "อัดเสียงจริงและ" : "") + "ถอดเป็นตัวหนังสือสดได้ยาวเท่าที่พูด คำที่ยังเป็นสีเทาจะถูกเขียนลงเองเมื่อหยุดพูด ถอดได้ทีละภาษา: พูดไทยปนคำอังกฤษสั้น ๆ ใช้โหมดไทยได้ ถ้าจะพูดอังกฤษยาว ๆ แตะ English ระหว่างอัดได้เลย" + (iphone ? " ใน iPhone ต้องเปิด Siri หรือการป้อนตามคำบอกไว้ เปิดหน้าจอค้างไว้ตอนพูดยาว ถ้าตัวหนังสือขาดหายระหว่างอัด ปิด “อัดเสียงจริงเก็บไว้ด้วย” ให้ตัวถอดเสียงได้ใช้ไมค์คนเดียว จะถอดได้ยาวและแม่นกว่า" : "");
   else if (raw) t = "หน้านี้อัดเสียงจริงได้ แต่เบราว์เซอร์นี้ไม่ถอดเสียงเป็นตัวหนังสือสด ลองเปิดใน Chrome หรือ Safari แทน";
-  else if (DICT) t = "ในแอป Claude หน้านี้ถอดคำพูดเป็นตัวหนังสือได้ แต่อัดเสียงจริงไม่ได้ ถ้าอยากเก็บเสียงด้วย เปิดหน้าเต็มจากแท็บอัด หัวข้อ “ไมค์ไม่ติด? มีทางอื่น”";
-  else t = "มุมมองนี้ไม่ให้ใช้ไมค์ เปิดหน้าเต็มในเบราว์เซอร์จากแท็บอัด หัวข้อ “ไมค์ไม่ติด? มีทางอื่น” แล้วกลับมาที่แท็บจดเสียง หรือพิมพ์ลงช่องด้านบนก็ได้";
+  else if (DICT) t = "ในแอป Claude หน้านี้ถอดคำพูดเป็นตัวหนังสือได้ แต่อัดเสียงจริงไม่ได้ ถ้าอยากเก็บเสียงด้วย เปิดหน้าเต็มจากห้อง Moonlight Studio หัวข้อ “ไมค์ไม่ติด? มีทางอื่น”";
+  else t = "มุมมองนี้ไม่ให้ใช้ไมค์ เปิดหน้าเต็มในเบราว์เซอร์จากห้อง Moonlight Studio หัวข้อ “ไมค์ไม่ติด? มีทางอื่น” แล้วกลับมาที่ Voice Journal หรือพิมพ์ลงช่องด้านบนก็ได้";
   el.textContent = t;
 }
 function ntSetState(st){
@@ -2242,24 +2528,47 @@ function ntTick(){ $("ntTime").textContent = fmtClock(Math.floor((Date.now() - N
 function fmtClock(s){ const m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); }
 
 /* text engines */
-function ntStartSR(){
+/* Live speech-to-text. iPhone Safari ends a recognition session after about a minute or a pause, and often never
+   marks its last words final, so a plain "append finals only" loop dropped whatever was still grey when the
+   session ended: the longer you spoke, the more went missing. Now each session keeps its own tally, the grey
+   words are written in when the session ends or resets, and a fresh recognizer takes over at once. */
+function ntSRSpawn(){
   if (!SRC) return false;
   let r; try { r = new SRC(); } catch (e) { return false; }
-  r.lang = NT.lang === "en" ? "en-US" : "th-TH"; r.continuous = true; r.interimResults = true;
+  r.lang = NT.lang === "en" ? "en-US" : "th-TH"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+  const sess = { finalN: 0, interim: "", heard: false };
+  const commitInterim = () => { if (sess.interim.trim()){ ntAppend(sess.interim); sess.interim = ""; } ntPartial(""); };
   r.onresult = e => {
-    let interim = "";
-    for (let i = e.resultIndex; i < e.results.length; i++){ const x = e.results[i]; if (x.isFinal) ntAppend(x[0].transcript); else interim += x[0].transcript; }
+    const finals = []; let interim = "";
+    for (let i = 0; i < e.results.length; i++){ const x = e.results[i]; if (x.isFinal) finals.push(x[0].transcript); else interim += x[0].transcript; }
+    if (finals.length < sess.finalN){ commitInterim(); sess.finalN = 0; }   // the browser restarted its list: keep what was heard
+    for (let i = sess.finalN; i < finals.length; i++) ntAppend(finals[i]);
+    sess.finalN = finals.length; sess.interim = interim; sess.heard = true; NT.srFails = 0;
     ntPartial(interim);
   };
   r.onerror = e => {
     const err = e && e.error;
-    if (err === "not-allowed" || err === "service-not-allowed"){ NT.srOn = false; status("ntStatus", "เครื่องนี้ไม่ให้ถอดเสียงสด ถ้าใช้ iPhone ให้เปิด Siri หรือการป้อนตามคำบอกในการตั้งค่า เสียงจริงยังอัดอยู่ตามปกติ", "warn"); }
-    else if (err === "audio-capture"){ NT.srOn = false; status("ntStatus", "ตัวถอดเสียงสดแย่งไมค์ไม่ได้ เสียงจริงยังอัดอยู่ ถ้าอยากได้ตัวหนังสือ ปิดตัวเลือกอัดเสียงด้วยการแตะหยุดแล้วลองใหม่", "warn"); }
+    if (err === "not-allowed" || err === "service-not-allowed"){ NT.srOn = false; status("ntStatus", "เครื่องนี้ไม่ให้ถอดเสียงสด ถ้าใช้ iPhone ให้เปิด Siri หรือการป้อนตามคำบอกในการตั้งค่า" + (NT.rec ? " เสียงจริงยังอัดอยู่ตามปกติ" : ""), "warn"); }
+    else if (err === "audio-capture"){ NT.srFails = (NT.srFails || 0) + 1; }
+    else if (err === "network"){ NT.srFails = (NT.srFails || 0) + 1; status("ntStatus", "ตัวถอดเสียงต่อเน็ตไม่ได้ชั่วครู่ กำลังลองใหม่ เสียงจริง" + (NT.rec ? "ยังอัดอยู่" : "ไม่ได้อัด"), "warn"); }
   };
-  r.onend = () => { if (NT.on && NT.srOn){ r.lang = NT.lang === "en" ? "en-US" : "th-TH"; try { r.start(); } catch (e) { setTimeout(() => { if (NT.on && NT.srOn){ try { r.start(); } catch (e2) {} } }, 400); } } };
-  try { r.start(); } catch (e) { return false; }
-  NT.sr = r; NT.srOn = true; return true;
+  r.onend = () => {
+    commitInterim();
+    if (NT.sr !== r) return;
+    if (!(NT.on && NT.srOn)) return;
+    if ((NT.srFails || 0) >= 4){
+      NT.srOn = false;
+      status("ntStatus", NT.rec ? "ตัวถอดเสียงแย่งไมค์กับตัวอัดไม่ได้ เสียงจริงยังอัดอยู่ครบ ถ้าอยากได้ตัวหนังสือยาว ๆ บน iPhone ปิด “อัดเสียงจริงเก็บไว้ด้วย” แล้วเริ่มใหม่" : "ตัวถอดเสียงหยุดไป แตะหยุดแล้วเริ่มใหม่", "warn");
+      return;
+    }
+    if (!sess.heard) NT.srFails = (NT.srFails || 0) + 1;
+    setTimeout(() => { if (NT.on && NT.srOn && NT.sr === r) ntSRSpawn(); }, sess.heard ? 60 : 300);
+  };
+  NT.sr = r;
+  try { r.start(); } catch (e) { NT.sr = null; return false; }
+  NT.srOn = true; return true;
 }
+function ntStartSR(){ NT.srFails = 0; return ntSRSpawn(); }
 function ntStartDict(){
   // must run inside the click, before anything is awaited
   if (!DICT) return false;
@@ -2351,7 +2660,7 @@ function ntSetLang(lang){
   NT.lang = lang; LS.set("noteLang", lang);
   $("ntLangTh").setAttribute("aria-pressed", String(lang === "th")); $("ntLangEn").setAttribute("aria-pressed", String(lang === "en"));
   if (!NT.on) return;
-  if (NT.sr && NT.srOn){ try { NT.sr.stop(); } catch (e) {} }
+  if (NT.sr && NT.srOn){ try { NT.sr.stop(); } catch (e) {} }   // onend writes in the grey words and starts again in the new language
   else if (NT.dict && DICT){
     // still inside the click: stop, then start again in the new language
     DICT.stop().catch(() => {}); ntStartDict();
@@ -2361,7 +2670,9 @@ function ntSetLang(lang){
 
 async function ntStart(){
   if (T.recording){ toast("ห้องอัดกำลังอัดอยู่ หยุดก่อนแล้วค่อยจดเสียง", "warn"); return; }
-  const wantText = $("ntLiveOn").checked, raw = ntRawMicOk();
+  const wantText = $("ntLiveOn").checked, keepAudio = $("ntKeepAudio").checked, raw = ntRawMicOk();
+  if (!wantText && !keepAudio){ status("ntStatus", "เปิดอย่างน้อยหนึ่งอย่าง: ถอดเป็นตัวหนังสือ หรืออัดเสียงจริง", "warn"); return; }
+  setAudioSession("play-and-record");   // inside the tap: the phone must be in a capture session before anyone listens
   status("ntStatus", ""); NT.on = true; ntSetState("asking");
   // synchronous part of the click: text engines that need the gesture
   let text = false;
@@ -2371,14 +2682,14 @@ async function ntStart(){
     else if (DICT) text = ntStartDict();
   }
   if (NT.blob){ URL.revokeObjectURL(NT.url); NT.blob = null; NT.url = ""; $("ntAudio").removeAttribute("src"); }
-  const audioOk = raw ? await ntStartAudio() : false;
+  const audioOk = (raw && keepAudio) ? await ntStartAudio() : false;
   if (!NT.on) return;
   if (!audioOk && !text){
-    NT.on = false; ntSetState("blocked");
-    status("ntStatus", raw ? "เปิดไมค์ไม่สำเร็จ ดูวิธีแก้ในแท็บอัด หัวข้อ “ไมค์ไม่ติด? มีทางอื่น”" : "มุมมองนี้ไม่ให้ใช้ไมค์ เปิดหน้าเต็มในเบราว์เซอร์ หรือพิมพ์ลงช่องด้านบนก็ได้", "warn");
+    NT.on = false; ntSetState("blocked"); setAudioSession("auto");
+    status("ntStatus", raw ? "เปิดไมค์ไม่สำเร็จ (" + ((mic.err && mic.err.name) || "ไม่ทราบสาเหตุ") + ") แตะอีกครั้ง ถ้ายังไม่ได้ ปิดแอปอื่นที่ใช้เสียงอยู่แล้วโหลดหน้าใหม่ วิธีแก้ทั้งหมดอยู่ในห้อง Moonlight Studio หัวข้อ “ไมค์ไม่ติด? มีทางอื่น”" : "มุมมองนี้ไม่ให้ใช้ไมค์ เปิดหน้าเต็มในเบราว์เซอร์ หรือพิมพ์ลงช่องด้านบนก็ได้", "warn");
     return;
   }
-  if (!audioOk && raw) status("ntStatus", "เปิดไมค์อัดเสียงไม่ได้ ตอนนี้จดได้แค่ตัวหนังสือ", "warn");
+  if (!audioOk && raw && keepAudio) status("ntStatus", "เปิดไมค์อัดเสียงไม่ได้ ตอนนี้จดได้แค่ตัวหนังสือ", "warn");
   if (audioOk && !text && wantText && !SRC) status("ntStatus", "อัดเสียงจริงอยู่ เบราว์เซอร์นี้ไม่ถอดเป็นตัวหนังสือสด", "");
   NT.t0 = Date.now(); clearInterval(NT.timer); NT.timer = setInterval(ntTick, 500); ntTick();
   ntSetState(audioOk ? "rec" : "on");
@@ -2387,7 +2698,16 @@ async function ntStart(){
 async function ntStop(){
   if (!NT.on) return;
   NT.on = false; NT.srOn = false; clearInterval(NT.timer);
-  try { NT.sr && NT.sr.stop(); } catch (e) {} NT.sr = null;
+  const sr = NT.sr;
+  if (sr){
+    // let the recognizer hand over its last grey words (its onend writes them in) before the note is closed
+    await new Promise(res => {
+      try { if (typeof sr.addEventListener === "function") sr.addEventListener("end", () => res(), { once: true }); } catch (e) {}
+      try { sr.stop(); } catch (e) { res(); }
+      setTimeout(res, 1200);
+    });
+  }
+  NT.sr = null;
   if (NT.dict && DICT){ try { await DICT.stop(); } catch (e) {} }
   NT.dict = false; NT.dictUnsub.forEach(u => { try { u(); } catch (e) {} }); NT.dictUnsub = [];
   const mr = NT.rec; NT.rec = null; NT.track = null; clearInterval(NT.saveTimer);
@@ -2398,6 +2718,7 @@ async function ntStop(){
     NT.url = URL.createObjectURL(NT.blob); $("ntAudio").src = NT.url;
   }
   if (NT.openedMic && mic.stream){ closeMic(); } NT.openedMic = false;
+  if (!mic.stream) setAudioSession("auto");
   NT.pending = []; ntLiveClear();
   ntPartial(""); ntSetState("off"); ntSync(); wakeLock(false);
   if (ntText().trim() || NT.blob) toast(NT.blob ? "หยุดแล้ว ฟังซ้ำ ดาวน์โหลด หรือส่งเข้าแทร็กได้" : "หยุดแล้ว คัดลอกหรือเก็บไว้ได้", "ok");
@@ -2486,6 +2807,8 @@ function bindNotes(){
     const r = await deliver("เสียงจันทร์-เรื่องที่เก็บไว้-" + stamp(), "txt", new Blob([text], { type: "text/plain;charset=utf-8" }), "text/plain");
     const [msg, kind] = deliverMsg(r); toast(msg, kind);
   });
+  $("ntKeepAudio").checked = LS.get("noteKeepAudio", true) !== false;
+  $("ntKeepAudio").addEventListener("change", () => { LS.set("noteKeepAudio", $("ntKeepAudio").checked); ntRenderHow(); });
   NT.lang = LS.get("noteLang", "th") === "en" ? "en" : "th";
   $("ntLangTh").setAttribute("aria-pressed", String(NT.lang === "th")); $("ntLangEn").setAttribute("aria-pressed", String(NT.lang === "en"));
   on($("ntLangTh"), "click", () => ntSetLang("th"));
@@ -2494,7 +2817,10 @@ function bindNotes(){
   on($("ntRecoverNo"), "click", async () => { $("ntRecover").hidden = true; await ntLiveClear(); toast("ทิ้งเสียงค้างแล้ว"); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden){ if (NT.on && NT.dict && !NT.rec) ntStop(); if (NT.on) ntLiveFlush(); }
-    else if (NT.on){ if (NT.rec) wakeLock(true); if (NT.sr && NT.srOn){ try { NT.sr.start(); } catch (e) {} } }
+    else if (NT.on){
+      if (NT.rec) wakeLock(true);
+      if (NT.srOn){ const old = NT.sr; NT.sr = null; try { old && old.abort(); } catch (e) {} setTimeout(() => { if (NT.on && NT.srOn && !NT.sr) ntSRSpawn(); }, 200); }
+    }
   });
   window.addEventListener("pagehide", () => { if (NT.on) ntLiveFlush(); });
 }
@@ -2502,6 +2828,7 @@ function bindNotes(){
 /* ================= boot ================= */
 async function boot(){
   readColors();
+  bindGate();
   bindUI();
   bindNotes();
   updateTransportUI();
@@ -2525,10 +2852,10 @@ async function boot(){
   requestAnimationFrame(() => { drawLED($("inMeter"), -90, -90); drawLED($("tpMeter"), -90, -90); });
   S.playhead = clamp(S.playhead, 0, 3600); updateClock(S.playhead); updatePlayhead(S.playhead);
   const h = location.hash.slice(1);
-  showTab(HASH[h] || LS.get("tab", "rec"));
+  { const t = HASH[h] || LS.get("tab", "rec"); enterRoom(HASH[h] ? roomOfTab(t) : (LS.get("room", "") || roomOfTab(t)), t); }
   const d = await refreshDiag();
   if (!d.secure || !d.api || d.policy === false){ mic.err = mic.err || { name: d.policy === false ? "BlockedByFrame" : "Unavailable" }; setMicState("blocked"); } else setMicState("off");
-  window.__moon = { analyzeClicks, S, T, CAP, REC, mic, RG, TN, get ctx(){ return ctx; }, play, stop, startRecording, openMic, closeMic, renderMix, renderFinal, integratedLufs, encodeWAV, makeZip, autoAlign, rangeFromTake, xcorrBest, makeTake, mkBuffer, importInto, makeTrack, renderLanes, renderInspector, exportMix, exportStems, latencySec, selectTrack, trackById, activeTake, computePeaks, deliver };
+  window.__moon = { G, enterRoom, gateShow, openGate, chooseDoor, NT, setAudioSession, analyzeClicks, S, T, CAP, REC, mic, RG, TN, get ctx(){ return ctx; }, play, stop, startRecording, openMic, closeMic, renderMix, renderFinal, integratedLufs, encodeWAV, makeZip, autoAlign, rangeFromTake, xcorrBest, makeTake, mkBuffer, importInto, makeTrack, renderLanes, renderInspector, exportMix, exportStems, latencySec, selectTrack, trackById, activeTake, computePeaks, deliver };
 }
 boot().catch(e => { console.error(e); toast("เปิดสตูดิโอไม่สำเร็จ: " + ((e && e.message) || e), "warn"); });
 })();

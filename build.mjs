@@ -26,3 +26,4 @@ for (const name of [
 }
 mkdir("dist/studio");
 cpSync("studio/index.html", "dist/studio/index.html");
+cpSync("studio/art", "dist/studio/art", { recursive: true });
